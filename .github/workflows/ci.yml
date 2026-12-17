@@ -85,3 +85,19 @@ jobs:
           name: pip-audit-result
           path: pip-audit.json
           if-no-files-found: warn
+
+  # EOL(지원 종료) / 라이브러리 노후화 검사 — 보고만 하는 단계. 로직은 scripts/eol_check.py
+  eol-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # 표준 라이브러리만 쓰므로 설치 단계 없음. 결과는 Summary에 표로 기록
+      - name: Check runtime EOL and outdated libraries
+        continue-on-error: true
+        run: python scripts/eol_check.py

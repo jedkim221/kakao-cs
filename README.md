@@ -115,7 +115,8 @@ data/                    # FAQ, 상품 문서 (프로젝트 루트)
 tests/                   # pytest (conftest.py가 orders.db 준비)
 start.sh                 # Ollama 확인 → DB/벡터스토어 초기화 → uvicorn 실행
 Dockerfile               # python:3.11-slim 기반 API 서버 이미지
-.github/workflows/ci.yml # GitHub Actions: 테스트 + Docker 빌드
+.github/workflows/ci.yml # GitHub Actions: 테스트 + Docker 빌드 + 취약점·EOL 검사
+scripts/eol_check.py     # EOL / 라이브러리 노후화 검사 (CI eol-check job)
 ```
 
 ### Webhook 엔드포인트
@@ -280,6 +281,10 @@ docker run -p 8000:8000 --env-file .env kakao-cs
 별도 job `dependency-audit`이 `pip-audit`으로 `requirements.txt`의 취약점(SCA)을 검사함. **보고만 하는 단계**라 취약점이 있어도 CI는 실패하지 않음. 결과는 실행 화면의 Summary 표와 artifact `pip-audit-result`(JSON)에서 확인.
 
 로컬 실행: `pip install pip-audit && pip-audit -r requirements.txt` (Python 3.11 환경 권장, 하위 의존성까지 설치해 보고 검사하므로 1~2분 걸림)
+
+별도 job `eol-check`가 `scripts/eol_check.py`로 ① CI·Dockerfile의 Python 버전 지원 종료일(endoflife.date, 종료 시 경고 / 6개월 이내 주의)과 ② `requirements.txt` 라이브러리의 PyPI 최신 대비 메이저 버전 뒤처짐을 검사해 Summary 표로 보여줌. 역시 보고 전용이라 CI는 실패하지 않음.
+
+로컬 실행: `python scripts/eol_check.py` (설치 필요 없음)
 
 ---
 
