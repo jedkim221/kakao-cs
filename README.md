@@ -277,6 +277,10 @@ docker run -p 8000:8000 --env-file .env kakao-cs
 3. `pytest -m "not ollama"` (러너에 Ollama가 없으므로 `ollama` 마커 테스트 5개 제외)
 4. 테스트 통과 시 `docker build`로 이미지 빌드 확인
 
+별도 job `dependency-audit`이 `pip-audit`으로 `requirements.txt`의 취약점(SCA)을 검사함. **보고만 하는 단계**라 취약점이 있어도 CI는 실패하지 않음. 결과는 실행 화면의 Summary 표와 artifact `pip-audit-result`(JSON)에서 확인.
+
+로컬 실행: `pip install pip-audit && pip-audit -r requirements.txt` (Python 3.11 환경 권장, 하위 의존성까지 설치해 보고 검사하므로 1~2분 걸림)
+
 ---
 
 ## 기술 스택 요약
