@@ -1,6 +1,8 @@
 import pytest
 from app.agent import create_agent
 
+pytestmark = pytest.mark.ollama
+
 
 def test_agent_answers_faq():
     agent = create_agent(user_key="kakao_user_1")

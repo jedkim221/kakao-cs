@@ -1,0 +1,12 @@
+.venv/
+chroma_db/
+*.db
+.env
+.git/
+.github/
+.idea/
+.pytest_cache/
+__pycache__/
+*.pyc
+*.log
+.DS_Store

@@ -13,6 +13,7 @@ def test_load_documents_have_content():
         assert len(doc.page_content) > 0
 
 
+@pytest.mark.ollama
 def test_create_vectorstore_and_search():
     docs = load_documents("data/")
     vectorstore = create_vectorstore(docs, collection_name="test_collection")

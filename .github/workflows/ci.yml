@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # Ollama가 없는 러너이므로 ollama 마커 테스트는 제외 (orders.db는 tests/conftest.py가 생성)
+      - name: Run tests
+        run: pytest -m "not ollama"
+
+      - name: Build Docker image
+        run: docker build -t kakao-cs:ci .

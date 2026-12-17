@@ -1,5 +1,8 @@
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+markers = [
+    "ollama: 로컬 Ollama 서버(exaone3.5:7.8b, nomic-embed-text)가 필요한 테스트",
+]
 
 [project]
 name = "kakao-cs-chatbot"
